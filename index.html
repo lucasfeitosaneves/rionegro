@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="shortcut icon" href="images/favicon.ico">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rio Negro - Centro de Treinamento Náutico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0A1E38;
+    --navy-mid:#123259;
+    --navy-soft:#1B3F6E;
+    --gold:#C79A45;
+    --gold-light:#E4C77E;
+    --cream:#F6F2E9;
+    --ink:#122132;
+    --slate:#5C6C7C;
+    --line:rgba(10,30,56,0.10);
+    --radius:4px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{text-decoration:none; color:inherit;}
+  ul{list-style:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; color:var(--navy-deep);}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--gold);
+  }
+  .eyebrow::before{content:"⚓"; font-size:11px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 28px; border-radius:2px;
+    font-family:'Inter'; font-weight:600; font-size:14px; letter-spacing:0.02em;
+    border:1px solid transparent; cursor:pointer; transition:all .25s ease;
+  }
+  .btn-gold{background:var(--gold); color:var(--navy-deep);}
+  .btn-gold:hover{background:var(--gold-light);}
+  .btn-outline{background:transparent; border-color:rgba(255,255,255,0.4); color:#fff;}
+  .btn-outline:hover{border-color:#fff; background:rgba(255,255,255,0.08);}
+  .btn-navy{background:var(--navy-deep); color:#fff;}
+  .btn-navy:hover{background:var(--navy-soft);}
+
+  /* ===== NAV ===== */
+  header{
+    position:absolute; top:0; left:0; right:0; z-index:50;
+    padding:28px 0;
+  }
+  nav{display:flex; align-items:center; justify-content:space-between;}
+  .logo{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    font-size:22px; color:#fff; letter-spacing:0.01em;
+  }
+  .nav-links{display:flex; gap:38px;}
+  .nav-links a{
+    color:rgba(255,255,255,0.85); font-size:14px; font-weight:500;
+    transition:color .2s;
+  }
+  .nav-links a:hover{color:var(--gold-light);}
+  .nav-cta{display:flex; align-items:center; gap:24px;}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .burger span{width:24px; height:2px; background:#fff;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:#071527;
+    padding:150px 0 200px;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .hero-video{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; z-index:0;
+  }
+  .hero-video-overlay{
+    position:absolute; inset:0;
+    background:linear-gradient(90deg, rgba(7,21,39,.88) 0%, rgba(10,30,56,.62) 48%, rgba(7,21,39,.38) 100%);
+    z-index:1; pointer-events:none;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1fr; gap:40px; align-items:center;
+    position:relative; z-index:2;
+  }
+  .hero h1{
+    font-size:52px; line-height:1.08; color:#fff; font-weight:600;
+    max-width:560px;
+  }
+  .hero h1 em{font-style:italic; color:var(--gold-light); font-weight:500;}
+  .hero p.lead{
+    margin-top:22px; font-size:16px; line-height:1.7; color:rgba(255,255,255,0.72);
+    max-width:440px;
+  }
+  .hero-ctas{display:flex; gap:16px; margin-top:36px; align-items:center;}
+  .hero-eyebrow{margin-bottom:22px;}
+
+  /* onda inferior da hero */
+  .hero-wave{
+    position:absolute; bottom:-2px; left:0; width:100%; height:120px;
+    line-height:0; z-index:3; pointer-events:none;
+  }
+  .hero-wave svg{width:100%; height:100%; display:block;}
+
+  /* route dotted line decoration */
+  .route-line{position:absolute; top:60px; right:6%; width:140px; opacity:.5; z-index:1;}
+
+  /* ===== ABOUT ===== */
+  .about{padding:130px 0 100px; background:var(--cream);}
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center;}
+  .photo-cluster{position:relative;}
+  .pc-tile{
+    border-radius:3px; overflow:hidden; position:relative; min-height:150px;
+    display:flex; align-items:flex-end;
+  }
+  .pc-tile img{width:100%; height:100%; object-fit:cover; display:block; border-radius:3px;}
+  .badge-float{
+    position:absolute; bottom:-22px; left:-22px; background:var(--navy-deep);
+    color:#fff; padding:20px 22px; border-radius:3px; box-shadow:0 18px 40px rgba(5,15,30,.3);
+  }
+  .badge-float .num{font-family:'Fraunces'; font-size:28px; font-weight:600; color:var(--gold-light);}
+  .badge-float .lbl{font-family:'IBM Plex Mono'; font-size:10px; letter-spacing:.08em; text-transform:uppercase; margin-top:4px; color:rgba(255,255,255,.75);}
+
+  .about-copy h2{font-size:34px; line-height:1.2; margin-bottom:20px;}
+  .about-copy p{color:var(--slate); font-size:15.5px; line-height:1.75; max-width:460px;}
+  .check-list{margin:26px 0 32px; display:flex; flex-direction:column; gap:13px;}
+  .check-list li{display:flex; gap:12px; align-items:flex-start; font-size:14.5px; color:var(--ink);}
+  .check-list li svg{flex-shrink:0; margin-top:2px;}
+
+  /* ===== DARK STRIP SERVICES ===== */
+  .strip{background:var(--navy-deep); padding:76px 0;}
+  .strip-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:0;}
+  .strip-item{padding:0 30px; border-left:1px solid rgba(255,255,255,0.1);}
+  .strip-item:first-child{border-left:none; padding-left:0;}
+  .strip-item .icn{margin-bottom:22px;}
+  .strip-item h3{color:#fff; font-size:17px; margin-bottom:10px; font-weight:600;}
+  .strip-item p{color:rgba(255,255,255,0.6); font-size:13.5px; line-height:1.7;}
+
+  /* ===== COURSES ===== */
+  .courses{padding:120px 0 100px;}
+  .courses-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:52px;}
+  .courses-head h2{font-size:32px; max-width:480px; line-height:1.25;}
+  .course-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .course-card{position:relative; border-radius:3px; overflow:hidden; min-height:400px; display:flex; flex-direction:column; justify-content:flex-end; box-shadow:0 10px 30px rgba(5,15,30,0); transition:box-shadow .45s ease, transform .45s ease;}
+  .course-card::after{content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(to top, rgba(4,10,20,.88) 0%, rgba(4,10,20,.55) 28%, rgba(4,10,20,0) 62%); pointer-events:none;}
+  .course-card .bg{position:absolute; inset:0; width:100%; height:100%; z-index:0; object-fit:cover; transition:transform .6s cubic-bezier(.25,.8,.25,1), filter .6s ease;}
+  .course-card .overlay{position:relative; z-index:2; padding:26px; color:#fff; transition:transform .45s ease;}
+  .course-card .coord{font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:.08em; color:var(--gold-light); margin-bottom:8px;}
+  .course-card h3{color:#fff; font-size:21px; font-weight:600;}
+  .course-card p{color:rgba(255,255,255,.75); font-size:13px; margin-top:6px;}
+  .course-card:hover{transform:translateY(-6px); box-shadow:0 22px 45px rgba(5,15,30,.35);}
+  .course-card:hover .bg{transform:scale(1.08); filter:brightness(.9);}
+  .course-card:hover .overlay{transform:translateY(-4px);}
+  .arrow-circ{
+    position:absolute; top:20px; right:20px; z-index:3;
+    width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center;
+    border:1px solid rgba(255,255,255,0.3); transition:background .35s ease, transform .35s ease;
+  }
+  .course-card:hover .arrow-circ{background:var(--gold); border-color:var(--gold); transform:rotate(45deg);}
+
+
+  /* ===== ALUNOS / VIDEO ===== */
+  .students-video{padding:110px 0 105px; background:linear-gradient(135deg,var(--navy-deep),var(--navy-mid) 55%,var(--navy-soft)); position:relative; overflow:hidden;}
+  .students-video::before{content:""; position:absolute; inset:0; background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,.06) 1px, transparent 0); background-size:26px 26px; pointer-events:none;}
+  .students-video .wrap{position:relative; z-index:1;}
+  .students-video-grid{display:grid; grid-template-columns:1fr 420px; gap:80px; align-items:center; max-width:1000px; margin:0 auto;}
+  .students-video-frame{order:2; position:relative; width:100%; max-width:420px; aspect-ratio:9/16; border-radius:12px; overflow:hidden; background:linear-gradient(145deg,#0A1E38,#123259); box-shadow:0 25px 60px rgba(5,15,30,.35);}
+  .students-video-frame video{width:100%; height:100%; object-fit:cover; display:block;}
+  .students-video-placeholder{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:rgba(255,255,255,.75); font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:.1em; text-transform:uppercase; text-align:center; padding:30px;}
+  .students-video-placeholder span{font-family:'Fraunces'; font-size:28px; letter-spacing:0; text-transform:none; color:#fff;}
+  .students-video-copy{order:1;}
+  .students-video-copy .eyebrow{margin-bottom:16px;}
+  .students-video-copy h2{font-size:42px; line-height:1.12; max-width:520px; margin-bottom:20px; color:#fff;}
+  .students-video-copy h2 em{font-style:italic; color:var(--gold-light); font-weight:500;}
+  .students-video-copy p{color:rgba(255,255,255,.72); font-size:15.5px; line-height:1.75; max-width:500px; margin-bottom:28px;}
+  .students-video-highlight{display:flex; gap:28px; flex-wrap:wrap;}
+  .students-video-stat{display:flex; flex-direction:column; gap:4px;}
+  .students-video-stat strong{font-family:'Fraunces'; font-size:25px; color:var(--gold-light);}
+  .students-video-stat span{font-family:'IBM Plex Mono'; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.6);}
+
+  /* ===== PRICING ===== */
+  .pricing{
+    background:
+      radial-gradient(circle at 50% 28%, rgba(199,154,69,.14) 0%, transparent 34%),
+      linear-gradient(180deg,#07182d 0%,#0A1E38 52%,#08182b 100%);
+    padding:120px 0 125px; position:relative; overflow:hidden;
+  }
+  .pricing::before{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.22;
+    background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:70px 70px;
+    mask-image:linear-gradient(to bottom,transparent 0%,black 22%,black 75%,transparent 100%);
+  }
+  .pricing::after{
+    content:""; position:absolute; width:620px; height:620px; left:50%; top:170px; transform:translateX(-50%);
+    border:1px solid rgba(228,199,126,.10); border-radius:50%; box-shadow:0 0 0 70px rgba(228,199,126,.025),0 0 0 140px rgba(228,199,126,.018);
+    pointer-events:none;
+  }
+  .pricing-head{text-align:center; max-width:690px; margin:0 auto 58px; position:relative; z-index:2;}
+  .pricing-head .eyebrow{justify-content:center; width:100%;}
+  .pricing-head h2{color:#fff; font-size:42px; margin-top:15px; line-height:1.12; letter-spacing:-.025em;}
+  .pricing-head p{color:rgba(255,255,255,0.58); margin:18px auto 0; font-size:15px; line-height:1.7; max-width:560px;}
+  .pricing-head .mini-note{display:inline-flex; margin-top:22px; padding:7px 12px; border:1px solid rgba(228,199,126,.22); border-radius:999px; color:rgba(255,255,255,.65); font-family:'IBM Plex Mono'; font-size:10px; letter-spacing:.08em; text-transform:uppercase;}
+
+  .plans-grid{display:grid; grid-template-columns:1fr 1.08fr 1fr; gap:20px; align-items:stretch; position:relative; z-index:2; max-width:1080px; margin:0 auto;}
+  .plan{
+    background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.11);
+    border-radius:12px; padding:34px 30px 30px; display:flex; flex-direction:column; min-height:520px;
+    position:relative; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    box-shadow:0 20px 50px rgba(0,0,0,.18);
+    transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+  .plan:hover{transform:translateY(-7px); border-color:rgba(228,199,126,.38); box-shadow:0 28px 65px rgba(0,0,0,.28);}
+  .plan.featured{
+    margin:-18px 0 -18px;
+    padding:48px 34px 34px;
+    background:linear-gradient(150deg,rgba(228,199,126,.18) 0%,rgba(199,154,69,.08) 38%,rgba(255,255,255,.045) 100%);
+    border:1px solid rgba(228,199,126,.72);
+    box-shadow:0 30px 80px rgba(0,0,0,.35),0 0 55px rgba(199,154,69,.12);
+    z-index:3;
+  }
+  .plan.featured::before{
+    content:""; position:absolute; inset:0; border-radius:12px; pointer-events:none;
+    background:linear-gradient(120deg,rgba(255,255,255,.16),transparent 30%,transparent 70%,rgba(228,199,126,.08));
+  }
+  .plan.featured::after{
+    content:"★  MAIS ESCOLHIDO"; position:absolute; top:-15px; left:50%; transform:translateX(-50%);
+    white-space:nowrap; background:linear-gradient(135deg,#E4C77E,#C79A45); color:var(--navy-deep);
+    font-family:'IBM Plex Mono'; font-size:10px; letter-spacing:.1em; padding:8px 16px; border-radius:999px; font-weight:600;
+    box-shadow:0 8px 24px rgba(199,154,69,.3);
+  }
+  .plan .coord{font-family:'IBM Plex Mono'; font-size:10px; color:var(--gold-light); letter-spacing:.12em; opacity:.9;}
+  .plan h3{color:#fff; font-size:24px; margin:14px 0 7px; font-weight:600;}
+  .plan .desc{color:rgba(255,255,255,0.56); font-size:13.5px; line-height:1.65; margin-bottom:25px; min-height:45px;}
+  .plan .price{display:flex; align-items:baseline; gap:7px; margin-bottom:24px; padding-bottom:23px; border-bottom:1px solid rgba(255,255,255,.10);}
+  .plan .price .from{font-family:'IBM Plex Mono'; font-size:10px; color:rgba(255,255,255,.42);}
+  .plan .price .val{font-family:'Fraunces'; font-size:38px; color:#fff; font-weight:600; letter-spacing:-.02em;}
+  .plan.featured .price .val{font-size:43px; color:var(--gold-light); text-shadow:0 0 24px rgba(228,199,126,.15);}
+  .plan .price .cents{font-family:'Fraunces'; font-size:18px; color:rgba(255,255,255,.6);}
+  .plan-list{flex:1; display:flex; flex-direction:column; gap:13px; margin-bottom:30px;}
+  .plan-list li{display:flex; gap:10px; align-items:flex-start; font-size:13.5px; color:rgba(255,255,255,.78); line-height:1.5;}
+  .plan-list li svg{flex-shrink:0; margin-top:2px;}
+  .plan.featured .plan-list li{color:rgba(255,255,255,.9);}
+  .plan .btn{justify-content:center; width:100%; border-radius:5px; min-height:48px;}
+  .plan.featured .btn{box-shadow:0 10px 28px rgba(199,154,69,.22);}
+
+  /* ===== CARROSSEL DE IMAGENS ===== */
+  .gallery-carousel{padding:120px 0 105px; background:var(--cream); overflow:hidden;}
+  .gallery-head{text-align:center; max-width:680px; margin:0 auto 52px;}
+  .gallery-head .eyebrow{justify-content:center; width:100%;}
+  .gallery-head h2{font-size:32px; margin-top:16px;}
+  .gallery-head p{color:var(--slate); font-size:14.5px; line-height:1.7; margin:14px auto 0; max-width:560px;}
+  .carousel-viewport{width:100%; overflow:hidden; position:relative;}
+  .carousel-track{display:flex; width:max-content; animation:galleryMarquee 32s linear infinite; will-change:transform;}
+  .carousel-group{display:flex; gap:20px; flex-shrink:0; padding-right:20px;}
+  .carousel-card{width:300px; height:380px; flex-shrink:0; position:relative; overflow:hidden; border-radius:6px; background:#dfe5e8; border:1px solid rgba(10,30,56,.08);}
+  .carousel-card img{width:100%; height:100%; object-fit:cover; display:block;}
+  .carousel-placeholder{width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:linear-gradient(145deg,#e9e4d8,#cbd4d8); color:var(--navy-deep); font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:.1em; text-transform:uppercase;}
+  .carousel-placeholder span{font-family:'Fraunces'; font-size:22px; letter-spacing:0; text-transform:none; color:var(--navy-deep);}
+  .carousel-card::after{content:""; position:absolute; inset:0; background:linear-gradient(to top,rgba(7,21,39,.24),transparent 38%); pointer-events:none;}
+  @keyframes galleryMarquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  .carousel-viewport:hover .carousel-track{animation-play-state:paused;}
+
+  /* ===== CTA BANNER ===== */
+  .cta-banner{
+    background:var(--navy-deep); margin:0 32px 0; border-radius:6px;
+    padding:60px 60px; display:flex; align-items:center; justify-content:space-between;
+    position:relative; overflow:hidden;
+  }
+  .cta-banner-inner{max-width:1116px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:40px;}
+  .cta-banner h2{color:#fff; font-size:28px; max-width:440px; line-height:1.3;}
+  .cta-banner p{color:rgba(255,255,255,0.6); margin-top:12px; font-size:14px;}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--navy-deep); padding:90px 0 30px; margin-top:80px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:60px; border-bottom:1px solid rgba(255,255,255,0.1);}
+  .footer-brand .logo{margin-bottom:16px;}
+  .footer-brand p{color:rgba(255,255,255,0.55); font-size:13.5px; line-height:1.7; max-width:260px;}
+  .footer-col h4{font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-light); margin-bottom:18px;}
+  .footer-col ul{display:flex; flex-direction:column; gap:11px;}
+  .footer-col a{color:rgba(255,255,255,0.65); font-size:13.5px; transition:color .2s;}
+  .footer-col a:hover{color:#fff;}
+  .footer-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:26px;}
+  .footer-bottom p{color:rgba(255,255,255,0.4); font-size:12.5px;}
+  .footer-social{display:flex; gap:14px;}
+  .footer-social a{width:34px; height:34px; border:1px solid rgba(255,255,255,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center;}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:980px){
+    .nav-links{display:none;}
+    .hero-grid, .about-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:38px;}
+    .strip-grid{grid-template-columns:repeat(2,1fr); row-gap:36px;}
+    .strip-item{border-left:none; padding-left:0;}
+    .course-grid, .plans-grid, .testi-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .cta-banner-inner{flex-direction:column; text-align:center;}
+    .courses-head{flex-direction:column; align-items:flex-start; gap:20px;}
+
+    .students-video-grid{grid-template-columns:1fr; gap:45px; max-width:520px;}
+    .students-video-frame{max-width:320px; margin:0 auto;}
+    .students-video-copy{text-align:center;}
+    .students-video-copy .eyebrow{justify-content:center; width:100%;}
+    .students-video-copy h2{font-size:34px; margin-left:auto; margin-right:auto;}
+    .students-video-copy p{margin-left:auto; margin-right:auto;}
+    .students-video-highlight{justify-content:center;}
+
+    .pricing-head h2{font-size:34px;}
+    .plans-grid{grid-template-columns:1fr; max-width:520px;}
+    .plan,.plan.featured{margin:0; min-height:0; padding:32px 28px;}
+    .plan.featured{padding-top:42px;}
+    .carousel-card{width:250px; height:330px;}
+    .carousel-group{gap:16px; padding-right:16px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#">
+  <img src="images/logo.png" alt="Bússola Náutica" style="height:90px; width:auto;">
+</a>
+      <div class="nav-links">
+        <a href="#sobre">A Escola</a>
+        <a href="#cursos">Cursos</a>
+        <a href="#planos">Planos</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#planos" class="btn btn-outline">Matricule-se →</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+    <source src="videos/Lancha_em_movimento_alto_mar_202608111238.mp4" type="video/mp4">
+  </video>
+  <div class="hero-video-overlay"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow hero-eyebrow">Escola náutica credenciada</div>
+        <h1>Tire sua carteira <em>náutica</em> e navegue com autonomia</h1>
+        <p class="lead">Cursos completos para Arrais Amador, Motonauta (jet ski) e Vela. Aulas teóricas e práticas com instrutores credenciados pela Marinha do Brasil.</p>
+        <div class="hero-ctas">
+          <a href="#planos" class="btn btn-gold">Ver planos e cursos →</a>
+          <a href="#cursos" class="btn btn-outline">Conhecer cursos</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,64 C240,110 480,10 720,40 C960,70 1200,120 1440,64 L1440,120 L0,120 Z" fill="#F6F2E9"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== SOBRE ===== -->
+<section class="about" id="sobre">
+  <div class="wrap about-grid">
+    <div class="photo-cluster">
+      <div class="pc-tile" style="aspect-ratio:1/1.05;">
+        <img src="images/jetski.jpeg" alt="Aula prática de navegação náutica">
+        
+      </div>
+    </div>
+    <div class="about-copy">
+      <div class="eyebrow">A escola</div>
+      <h2 style="margin-top:14px;">Formamos navegadores seguros, não só carteiras</h2>
+      <p>Somos uma escola náutica credenciada, com instrutores certificados e frota própria para as aulas práticas. Preparamos você para o exame da Marinha e, principalmente, para navegar com confiança.</p>
+      <ul class="check-list">
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#C79A45"/><path d="M5 9.5L7.5 12L13 6" stroke="#0A1E38" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Aulas práticas em lago e mar aberto
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#C79A45"/><path d="M5 9.5L7.5 12L13 6" stroke="#0A1E38" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Simulados oficiais para a prova teórica
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#C79A45"/><path d="M5 9.5L7.5 12L13 6" stroke="#0A1E38" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Turmas reduzidas com atenção individual
+        </li>
+      </ul>
+      <a href="#planos" class="btn btn-navy">Começar agora →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DARK STRIP ===== -->
+<section class="strip">
+  <div class="wrap strip-grid">
+    <div class="strip-item">
+      <div class="icn">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M4 22h22l-3 5H7l-3-5z" stroke="#E4C77E" stroke-width="1.4"/><path d="M8 22V8h5l9 14" stroke="#E4C77E" stroke-width="1.4" fill="none"/></svg>
+      </div>
+      <h3>Arrais Amador</h3>
+      <p>Habilitação para pilotar lanchas e barcos a motor até 5 milhas da costa.</p>
+    </div>
+    <div class="strip-item">
+      <div class="icn">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M15 3v18" stroke="#E4C77E" stroke-width="1.4"/><path d="M15 21c-5 3-8 0-8 0M15 21c5 3 8 0 8 0" stroke="#E4C77E" stroke-width="1.4"/><circle cx="15" cy="3" r="1.6" fill="#E4C77E"/></svg>
+      </div>
+      <h3>Motonauta (Jet Ski)</h3>
+      <p>Curso específico para condução de motos aquáticas com segurança.</p>
+    </div>
+    <div class="strip-item">
+      <div class="icn">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M15 4v20M15 6l9 16H15z" stroke="#E4C77E" stroke-width="1.4" fill="none"/><path d="M4 26h22" stroke="#E4C77E" stroke-width="1.4"/></svg>
+      </div>
+      <h3>Vela (Veleiro)</h3>
+      <p>Fundamentos de navegação a vela para embarcações veleiras.</p>
+    </div>
+    <div class="strip-item">
+      <div class="icn">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="11" stroke="#E4C77E" stroke-width="1.4"/><path d="M15 6v3M15 21v3M6 15h3M21 15h3" stroke="#E4C77E" stroke-width="1.4"/></svg>
+      </div>
+      <h3>Mestre Amador</h3>
+      <p>Para quem quer navegar sem limite de distância da costa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CURSOS ===== -->
+<section class="courses" id="cursos">
+  <div class="wrap">
+    <div class="courses-head">
+      <div>
+        <div class="eyebrow">Cursos</div>
+        <h2 style="margin-top:14px;">Qual carteira náutica é a sua?</h2>
+      </div>
+      <a href="#planos" class="btn btn-navy">Ver todos os planos →</a>
+    </div>
+    <div class="course-grid">
+      <div class="course-card">
+        <div class="arrow-circ">
+          <svg width="15" height="15" viewBox="0 0 15 15"><path d="M3 12L12 3M12 3H5M12 3V10" stroke="#fff" stroke-width="1.4" fill="none"/></svg>
+        </div>
+        <img class="bg" src="images/arrais.jpg" alt="Arrais Amador">
+        <div class="overlay">
+          
+          <h3>Arrais Amador</h3>
+          <p>Categoria mais procurada — pilote lanchas e escunas</p>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="arrow-circ">
+          <svg width="15" height="15" viewBox="0 0 15 15"><path d="M3 12L12 3M12 3H5M12 3V10" stroke="#fff" stroke-width="1.4" fill="none"/></svg>
+        </div>
+        <img class="bg" src="images/motonauta.jpg" alt="Motonauta">
+        <div class="overlay">
+          
+          <h3>Motonauta</h3>
+          <p>Licença para condução de jet skis e motos aquáticas</p>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="arrow-circ">
+          <svg width="15" height="15" viewBox="0 0 15 15"><path d="M3 12L12 3M12 3H5M12 3V10" stroke="#fff" stroke-width="1.4" fill="none"/></svg>
+        </div>
+        <img class="bg" src="images/arrais.jpg" alt="Vela / Veleiro">
+        <div class="overlay">
+          <!--<div class="coord">22° 54' S</div>-->
+          <h3>Vela / Veleiro</h3>
+          <p>Navegação a vela do básico ao avançado</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== O QUE DIZEM OS NOSSOS ALUNOS ===== -->
+<section class="students-video" id="alunos">
+  <div class="wrap">
+    <div class="students-video-grid">
+      <div class="students-video-frame">
+        <video class="students-video-player" autoplay muted loop playsinline preload="auto" controls>
+          <source src="videos/depoimento.mp4" type="video/mp4">
+          Seu navegador não suporta vídeo HTML5.
+        </video>
+      </div>
+      <div class="students-video-copy">
+        <div class="eyebrow">Experiências reais</div>
+        <h2>O que dizem os nossos <em>alunos</em></h2>
+        <p>Veja de perto a experiência de quem escolheu a nossa escola para aprender, conquistar sua habilitação e navegar com mais segurança e confiança.</p>
+        <div class="students-video-highlight">
+          <div class="students-video-stat"><strong>15+</strong><span>Anos de experiência</span></div>
+          <div class="students-video-stat"><strong>100%</strong><span>Foco na segurança</span></div>
+          <div class="students-video-stat"><strong>Real</strong><span>Experiências de alunos</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PLANOS ===== -->
+<section class="pricing" id="planos">
+  <div class="wrap">
+    <div class="pricing-head">
+      <div class="eyebrow">Planos</div>
+      <h2>Escolha o plano ideal para sua carteira náutica</h2>
+      <p>Todos os planos incluem material didático, simulados e apoio até a emissão do documento pela Marinha.</p>
+      <span class="mini-note">Escolha sua rota · Comece a navegar</span>
+    </div>
+    <div class="plans-grid">
+      <div class="plan">
+        <div class="coord">PLANO 01</div>
+        <h3>Básico Prático</h3>
+        <p class="desc">Não inclui a taxa da GRU (paga pelo aluno à parte).</p>
+        <div class="price">
+          <span class="from">somente </span>
+          <span class="val">R$ 600</span>
+          <span class="from">à vista</span>
+        </div>
+        <ul class="plan-list">
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="rgba(199,154,69,0.2)"/><path d="M4.5 8.3L6.7 10.5L11.5 5.5" stroke="#C79A45" stroke-width="1.4" fill="none"/></svg>Aula prática embarcada (manobras, navegação segura)</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="rgba(199,154,69,0.2)"/><path d="M4.5 8.3L6.7 10.5L11.5 5.5" stroke="#C79A45" stroke-width="1.4" fill="none"/></svg>Processo pronto (documentos organizados).</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="rgba(199,154,69,0.2)"/><path d="M4.5 8.3L6.7 10.5L11.5 5.5" stroke="#C79A45" stroke-width="1.4" fill="none"/></svg>Agendamento na Capitania feito pelo próprio aluno (Gov.br)</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="rgba(199,154,69,0.2)"/><path d="M4.5 8.3L6.7 10.5L11.5 5.5" stroke="#C79A45" stroke-width="1.4" fill="none"/></svg>Comparecimento direto no GAP (Grupo de atendimento ao público).</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="rgba(199,154,69,0.2)"/><path d="M4.5 8.3L6.7 10.5L11.5 5.5" stroke="#C79A45" stroke-width="1.4" fill="none"/></svg>Apostila digital.</li> 
+        </ul>
+        <a href="#contato" class="btn btn-outline">Escolher plano</a>
+      </div>
+
+      <div class="plan featured">
+        <div class="coord">PLANO 02</div>
+        <h3>Prático + Agendamento</h3>
+        <p class="desc">Não inclui a taxa da GRU (paga pelo aluno à parte).</p>
+        <div class="price">
+          <span class="from">somente</span>
+          <span class="val">R$ 750</span>
+          <span class="from">à vista</span>
+        </div>
+        <ul class="plan-list">
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="rgba(199,154,69,0.2)"/><path d="M4.5 8.3L6.7 10.5L11.5 5.5" stroke="#C79A45" stroke-width="1.4" fill="none"/></svg>Aula prática embarcada.</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="rgba(199,154,69,0.2)"/><path d="M4.5 8.3L6.7 10.5L11.5 5.5" stroke="#C79A45" stroke-width="1.4" fill="none"/></svg>Processo pronto</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="rgba(199,154,69,0.2)"/><path d="M4.5 8.3L6.7 10.5L11.5 5.5" stroke="#C79A45" stroke-width="1.4" fill="none"/></svg>Agendamento feio pela Escola Náutica junto à capitania</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="rgba(199,154,69,0.2)"/><path d="M4.5 8.3L6.7 10.5L11.5 5.5" stroke="#C79A45" stroke-width="1.4" fill="none"/></svg>Material de estudo: apostila, simulado digital.</li>
+        
+        </ul>
+        <a href="#contato" class="btn btn-gold">Escolher plano</a>
+      </div>
+
+      <div class="plan">
+        <div class="coord">PLANO 03</div>
+        <h3>Completo VIP</h3>
+        <p class="desc">Pacote completo para otimizar o seu tempo.</p>
+        <div class="price">
+          <span class="from">somente</span>
+          <span class="val">R$ 850</span>
+          <span class="from">à vista</span>
+        </div>
+        <ul class="plan-list">
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="rgba(199,154,69,0.2)"/><path d="M4.5 8.3L6.7 10.5L11.5 5.5" stroke="#C79A45" stroke-width="1.4" fill="none"/></svg>Aula téorica completa.</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="rgba(199,154,69,0.2)"/><path d="M4.5 8.3L6.7 10.5L11.5 5.5" stroke="#C79A45" stroke-width="1.4" fill="none"/></svg>Aula prática embarcada.</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="rgba(199,154,69,0.2)"/><path d="M4.5 8.3L6.7 10.5L11.5 5.5" stroke="#C79A45" stroke-width="1.4" fill="none"/></svg>Processo pronto.</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="rgba(199,154,69,0.2)"/><path d="M4.5 8.3L6.7 10.5L11.5 5.5" stroke="#C79A45" stroke-width="1.4" fill="none"/></svg>Agendamento feio pela Escola Náutica junto à capitania.</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="rgba(199,154,69,0.2)"/><path d="M4.5 8.3L6.7 10.5L11.5 5.5" stroke="#C79A45" stroke-width="1.4" fill="none"/></svg>GRU inclusa.</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="rgba(199,154,69,0.2)"/><path d="M4.5 8.3L6.7 10.5L11.5 5.5" stroke="#C79A45" stroke-width="1.4" fill="none"/></svg>Simulado prático no formato da prova.</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="rgba(199,154,69,0.2)"/><path d="M4.5 8.3L6.7 10.5L11.5 5.5" stroke="#C79A45" stroke-width="1.4" fill="none"/></svg>Remarcação de prova sem custo adicional em caso de reprovação.</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="rgba(199,154,69,0.2)"/><path d="M4.5 8.3L6.7 10.5L11.5 5.5" stroke="#C79A45" stroke-width="1.4" fill="none"/></svg>Acompanhamento no dia da prova.</li>
+        </ul>
+        <a href="#contato" class="btn btn-outline">Escolher plano</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CARROSSEL DE IMAGENS ===== -->
+<section class="gallery-carousel" id="galeria">
+  <div class="wrap">
+    <div class="gallery-head">
+      <div class="eyebrow">Nossa escola</div>
+      <h2>Momentos de quem escolhe navegar</h2>
+      <p>Adicione aqui fotos das aulas, embarcações, alunos e experiências vividas na escola.</p>
+    </div>
+  </div>
+
+  <div class="carousel-viewport" aria-label="Galeria de imagens em movimento contínuo">
+    <div class="carousel-track">
+      <div class="carousel-group">
+
+    <div class="carousel-card">
+        <img src="images/6.jpg" alt="Foto 01">
+    </div>
+
+    <div class="carousel-card">
+        <img src="images/1.jpg" alt="Foto 02">
+    </div>
+
+    <div class="carousel-card">
+        <img src="images/2.jpg" alt="Foto 03">
+    </div>
+
+    <div class="carousel-card">
+        <img src="images/3.jpg" alt="Foto 04">
+    </div>
+
+    <div class="carousel-card">
+        <img src="images/4.jpg" alt="Foto 05">
+    </div>
+
+    <div class="carousel-card">
+        <img src="images/5.jpg" alt="Foto 06">
+    </div>
+
+</div>
+      <div class="carousel-group" aria-hidden="true">
+
+    <div class="carousel-card">
+        <img src="images/6.jpg" alt="Foto 01">
+    </div>
+
+    <div class="carousel-card">
+        <img src="images/1.jpg" alt="Foto 02">
+    </div>
+
+    <div class="carousel-card">
+        <img src="images/2.jpg" alt="Foto 03">
+    </div>
+
+    <div class="carousel-card">
+        <img src="images/3.jpg" alt="Foto 04">
+    </div>
+
+    <div class="carousel-card">
+        <img src="images/4.jpg" alt="Foto 05">
+    </div>
+
+    <div class="carousel-card">
+        <img src="images/5.jpg" alt="Foto 06">
+    </div>
+
+</div>
+  </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<div class="cta-banner">
+  <div class="cta-banner-inner">
+    <div>
+      <h2>Pronto para tirar sua carteira náutica?</h2>
+      <p>Fale com a nossa equipe e garanta sua vaga na próxima turma.</p>
+    </div>
+    <a href="#contato" class="btn btn-gold">Falar com a escola →</a>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer id="contato">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#">
+  <img src="images/logo.png" alt="Bússola Náutica" style="height:90px; width:auto;">
+</a>
+        <p>Escola náutica credenciada. Formando navegadores seguros e habilitados para todas as águas.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Cursos</h4>
+        <ul>
+          <li><a href="#cursos">Arrais Amador</a></li>
+          <li><a href="#cursos">Motonauta</a></li>
+          <li><a href="#cursos">Vela</a></li>
+          <li><a href="#cursos">Mestre Amador</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Escola</h4>
+        <ul>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#planos">Planos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="tel:+550000000000">(00) 00000-0000</a></li>
+          <li><a href="mailto:contato@bussolanautica.com.br">contato@bussolanautica.com.br</a></li>
+          <li><a href="#">Marina Central, Manaus - AM</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Bússola Náutica. Todos os direitos reservados.</p>
+      <div class="footer-social">
+        <a href="#">in</a><a href="#">ig</a><a href="#">fb</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
